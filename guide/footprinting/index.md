@@ -10,4 +10,4 @@ Useful places to start:
 * Login and signup
 * Dashboard tiles
 * Currency Rates WebView
-* Custom URL scheme `dvbamac://`
+* Custom URL schemes `dvbamac://` and `dvbhybrid://`

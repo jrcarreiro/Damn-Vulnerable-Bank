@@ -1,0 +1,36 @@
+name: DamnVulnerableBankHybrid
+options:
+  bundleIdPrefix: com.app
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "27.2"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.4"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  DamnVulnerableBankHybrid:
+    type: application
+    platform: iOS
+    sources:
+      - path: DamnVulnerableBankHybrid
+      - path: ../renderer
+        type: folder
+        buildPhase: resources
+      - path: ../assets
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.app.damnvulnerablebank.hybrid
+        PRODUCT_NAME: DamnVulnerableBankHybrid
+        INFOPLIST_FILE: DamnVulnerableBankHybrid/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0
+        SWIFT_STRICT_CONCURRENCY: complete
+    scheme:
+      testTargets: []
