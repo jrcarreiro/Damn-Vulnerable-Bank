@@ -44,6 +44,14 @@ void main() {
       ),
       isNull,
     );
+    expect(
+      currencyLoadKind(
+        currencyUrlToLoad(
+          parseDeepLink(Uri.parse('dvbflutter://xe.com/?extras=1')),
+        ),
+      ),
+      CurrencyLoadKind.nullUrl,
+    );
   });
 
   test('missing-data extras launch fails like the Android null data crash', () {

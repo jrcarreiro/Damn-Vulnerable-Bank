@@ -18,11 +18,11 @@ class DeepLinkTarget {
     required bool extrasPresent,
     required bool missingDataUri,
   }) : this._(
-          kind: DeepLinkKind.currency,
-          currencyUri: uri,
-          extrasPresent: extrasPresent,
-          missingDataUri: missingDataUri,
-        );
+         kind: DeepLinkKind.currency,
+         currencyUri: uri,
+         extrasPresent: extrasPresent,
+         missingDataUri: missingDataUri,
+       );
 
   final DeepLinkKind kind;
   final Uri? currencyUri;
@@ -87,4 +87,12 @@ String? currencyUrlToLoad(DeepLinkTarget target) {
     throw StateError('Currency Rates data URI is missing');
   }
   return target.currencyUri?.queryParameters['url'];
+}
+
+/// How Currency Rates applies [currencyUrlToLoad].
+/// A null URL is a null-URL load, matching Android `loadUrl(null)`.
+enum CurrencyLoadKind { request, nullUrl }
+
+CurrencyLoadKind currencyLoadKind(String? url) {
+  return url == null ? CurrencyLoadKind.nullUrl : CurrencyLoadKind.request;
 }

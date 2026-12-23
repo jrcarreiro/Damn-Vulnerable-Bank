@@ -15,5 +15,11 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RuntimeChecks") {
       RuntimeChecks.register(with: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "CurrencyRatesWebView") {
+      registrar.registerViewFactory(
+        CurrencyRatesWebViewFactory(),
+        withId: "damnvulnerablebank/currency_webview"
+      )
+    }
   }
 }

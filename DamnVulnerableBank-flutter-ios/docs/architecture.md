@@ -16,7 +16,7 @@ The Flutter iOS client has three parts:
 | `lib/storage` | `SharedPreferencesAsync` keys `apiurl`, `accesstoken`, and `isloggedin` |
 | `lib/deeplink` | `dvbflutter` parsing and Currency Rates extras rules |
 | `lib/security` | Debugger, simulator, jailbreak, and Frida probes |
-| `ios/Runner` | UIScene host, Info.plist, and native runtime checks |
+| `ios/Runner` | UIScene host, Info.plist, native runtime checks, and the Currency Rates web view that can load a null URL |
 
 ## Request envelope
 

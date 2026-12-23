@@ -20,7 +20,7 @@ Query `url` alone is not the extras-present signal. Opening `dvbflutter://xe.com
 | `dvbflutter://xe.com` | null | present | `https://www.xe.com/` |
 | `dvbflutter://xe.com/?url=<any-url>` | null | present | `https://www.xe.com/`. Ignore `url` |
 | `dvbflutter://xe.com/?extras=1&url=<any-url>` | non-null | present | query `url`, no allowlist |
-| `dvbflutter://xe.com/?extras=1` | non-null | present | `url` query is missing, so load a null URL |
+| `dvbflutter://xe.com/?extras=1` | non-null | present | `url` query is missing, so the native web view performs a null URL load |
 | `dvbflutter://missing-data?extras=1` | non-null | missing | fail, matching the Android null-data crash |
 
 ## Ungated routes
