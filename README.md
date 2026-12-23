@@ -1,105 +1,62 @@
 <h1 align="center">Damn Vulnerable Bank</h1>
 
 <p align="center">
-  <a href="https://github.com/rewanthtammana/Damn-Vulnerable-Bank/fork">
-    <img src="https://img.shields.io/github/forks/rewanthtammana/Damn-Vulnerable-Bank">
-  </a>
-  <a href="https://github.com/rewanthtammana/Damn-Vulnerable-Bank/stargazers">
-    <img src="https://img.shields.io/github/stars/rewanthtammana/Damn-Vulnerable-Bank">
-  </a>
-  <a href="https://github.com/rewanthtammana/Damn-Vulnerable-Bank/blob/master/LICENSE">
-    <img src="https://img.shields.io/github/license/rewanthtammana/Damn-Vulnerable-Bank">
-  </a>
-  <a href="https://twitter.com/intent/tweet?text=Damn%20Vulnerable%20Bank%20Guide:&url=https%3A%2F%2Fgithub.com%2Frewanthtammana%2FDamn-Vulnerable-Bank">
-    <img src="https://img.shields.io/twitter/url?url=https%3A%2F%2Fgithub.com%2Frewanthtammana%2FDamn-Vulnerable-Bank">
-  </a>
-</p>
-
-<p align="center">
-  <b>Guide: https://rewanthtammana.com/damn-vulnerable-bank/</b>
+  <b>iOS edition</b>
 </p>
 
 ## About application
-[Damn Vulnerable Bank](https://github.com/rewanthtammana/Damn-Vulnerable-Bank) is designed to be an intentionally vulnerable android application. All the details are documented in the guide, [here](https://rewanthtammana.com/damn-vulnerable-bank/).
 
-![Guide overview](./images/damn-vulnerable-bank-guide.png)
+Damn Vulnerable Bank is an intentionally vulnerable banking application. This repository contains the iOS client, the original Android client, and the shared REST backend.
 
-<!-- <img src="https://github.com/rewanthtammana/Damn-Vulnerable-Bank/blob/master/images/screen1.jpg" align="centre" height="600" width="395"><img src="https://github.com/rewanthtammana/Damn-Vulnerable-Bank/blob/master/images/screen2.jpg" align="centre" height="600" width="395"> -->
-
-## Upcoming Sessions
-
-### NoNameCon
-
-* [https://cfp.nonamecon.org/nnc2021/talk/WCKLTN/](https://cfp.nonamecon.org/nnc2021/talk/WCKLTN/)
-
-### Black Hat Europe
-
-* [TBD](https://www.blackhat.com/eu-21/)
+The iOS app is a functional copy of the Android client: same screens, same API contract, and the same classes of client-side weaknesses, mapped to iOS equivalents.
 
 ## Features
+
 - [x] Sign up
 - [x] Login
 - [x] My profile interface
 - [x] Change password
-- [x] Settings interface to update backend URL
-- [x] Add fingerprint check before transferring/viewing funds
-- [x] Add pin check before transferring/viewing funds
+- [x] Home screen field to update backend URL
+- [x] Biometric check before transferring funds
 - [x] View balance
-- [x] Transfer money
-  - [x] Via manual entry
-  - [ ] Via QR scan
+- [x] Transfer money via manual entry
 - [x] Add beneficiary
-- [x] Delete beneficiary
 - [x] View beneficiary
 - [x] View transactions history
-- [ ] Download transactions history
+- [x] Admin approval of pending beneficiaries
+- [x] Currency rates WebView
 
 ## List of vulnerabilities in the application
 
-To keep things crisp and interesting, we hidden this section. Do not toggle this button if you want a fun and challenging experience. Try to explore the application, find all the possible vulnerabilities and then cross check your findings with this list.
+To keep things crisp and interesting, this section is hidden. Toggle it only after exploring the application.
 
 <details>
   <summary>Spoiler Alert</summary>
 
-- [x] Root and emulator detection
-- [x] Anti-debugging checks (prevents hooking with frida, jdb, etc)
-- [ ] SSL pinning - pin the certificate/public key
-- [x] Obfuscate the entire code
-- [x] Encrypt all requests and responses
+- [x] Jailbreak and simulator detection
+- [x] Anti-debugging checks and Frida port detection
+- [ ] TLS pinning
 - [x] Hardcoded sensitive information
-- [x] Logcat leakage
-- [ ] Insecure storage (saved credit card numbers maybe)
-- [x] Exported activities
-- [ ] JWT token
-- [x] Webview integration
-- [x] Deep links
-- [ ] IDOR
+- [x] Unified logging leakage
+- [x] Insecure local storage of the session token
+- [x] URL-scheme entry points that open sensitive screens
+- [x] Weak request/response obfuscation
+- [x] WKWebView with JavaScript enabled
+- [x] Deep links that load an attacker-controlled URL
+- [x] Cleartext HTTP allowed
+- [x] Client-side only biometric gate
+
 </details>
 
-## Backend to-do
+## Project layout
 
-- [x] Add profile and change-password routes
-- [ ] Create different secrets for admin and other users
-- [ ] Add dynamic generation of secrets to verify JWT tokens
-- [ ] Introduce bug in jwt verification
-- [x] Find a way to store database and mount it while using docker
-- [X] Dockerize environment
+- `DamnVulnerableBank-iOS/` — iOS app (Swift 6, Xcode 27)
+- `DamnVulnerableBank/` — original Android app
+- `BackendServer/` — Node.js + MySQL API used by both clients
+- `guide/` — MkDocs guide for the iOS client
 
 ## Core Team
 
-[Damn Vulnerable Bank](https://rewanthtammana.com/damn-vulnerable-bank/) was created by 
+Damn Vulnerable Bank was created by Rewanth Tammana (REST API), Akshansh Jaiswal (Android App), and Hrushikesh Kakade (Android App).
 
-|   |   |   |
-|---|---|---|
-| Rewanth Tammana (Rest API)  | [Github](https://github.com/rewanthtammana/)  | [LinkedIn](https://www.linkedin.com/in/rewanthtammana/)  |
-| Akshansh Jaiswal (Android App)  | [Github](https://github.com/jaiswalakshansh)  | [LinkedIn](https://www.linkedin.com/in/akshanshjaiswal/)  |
-| Hrushikesh Kakade (Android App)  | [Github](https://github.com/HrushikeshK/)  | [LinkedIn](https://www.linkedin.com/in/hrushikeshkakade/)  |
-
-
-Read more, [here](https://rewanthtammana.com/damn-vulnerable-bank/authors.html).
-
-## Contributors
-
-<a href = "https://github.com/rewanthtammana/damn-vulnerable-bank/contributors">
-  <img src = "https://contrib.rocks/image?repo=rewanthtammana/damn-vulnerable-bank"/>
-</a>
+See `guide/authors.md`.

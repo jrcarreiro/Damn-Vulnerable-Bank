@@ -1,24 +1,28 @@
 # Backend API server for Damn Vulnerable Bank
 
-This application starts an API server that serve incoming requests from the android application.
+This application starts an API server that serves incoming requests from the Android and iOS clients.
 
 ## Installation
 
 ### With docker
 - `cd BackendServer`
 - `docker-compose up --build`
-- `curl <IP>:<magic_port>/api/health/check`
+- `curl <IP>:<port>/api/health/check`
+
+Docker publishes the API on port 3000.
 
 ### Without docker
 - Install dependencies
-    - `nodejs (v10.19.0)`
-    - `npm (6.14.4)`
-    - `mysql (Ver 8.0.21)`
-- Update mysql configuration (username, password fields) in `development` object `config/config.json`
-- Populate database with data
+    - Node.js
+    - npm
+    - MySQL 8
+- Point `config/config.json` at your MySQL host. The committed file uses host `mysql` for Docker. For a local server, use `127.0.0.1`.
+- Populate the database
     - `cat database/schema+data.sql | mysql -u root -p`
 - Install npm packages
     - `npm install`
 - Start the application server
     - `npm start`
-- Make request to `/api/health/check` to check the status
+- Make a request to `/api/health/check`
+
+The iOS simulator can usually reach a Mac backend at `http://127.0.0.1:3000`.

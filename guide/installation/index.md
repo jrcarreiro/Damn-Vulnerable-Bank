@@ -2,39 +2,23 @@
 
 ### Get the application running
 
-Download the [apk](https://github.com/rewanthtammana/Damn-Vulnerable-Bank/raw/master/dvba.apk) from the repository. Try installing and running it.
+1. Start the backend from `BackendServer`.
+2. Open `DamnVulnerableBank-iOS/DamnVulnerableBank.xcodeproj` in Xcode 27.
+3. Choose an iOS Simulator destination.
+4. Run the `DamnVulnerableBank` scheme.
 
-### Install the application
+### First launch
 
-I'm using genymotion as my emulator to install the application.
+The splash screen stays up for three seconds, then the home screen appears.
 
-```bash
-adb install dvba.apk
-```
+On the home screen:
 
-![Install app](../images/install-app.png)
+* Enter the backend URL, for example `http://127.0.0.1:3000`
+* Tap Health Check
+* Use Login or Signup
 
-Application installed successfully.
+Seeded accounts are listed in `INSTALL.md`.
 
-### Run the application
+### Simulator notes
 
-Try running the application. It doesn't work.
-
-![App crashed](../images/app-crash.png)
-
-Looks like the app isn't built to work in an emulator. Let's fix it :-)
-
-
-### Issues while reversing (recompiling) the application with apktool
-
-Depending on the apktool version, you might face an error recompiling the application. One of such error is `brut.common.BrutException`
-
-![Exception Image](../images/dvba-brut.png)
-
-The following commands can fix the error.
-
- ```bash
- apktool empty-framework-dir --force 
- apktool b dvba/ -o dvba-no-gpu.apk
- ```
-
+The app reports simulator detection with an alert and continues, matching the Android emulator toast. Jailbreak and Frida checks should stay quiet on a stock simulator.
