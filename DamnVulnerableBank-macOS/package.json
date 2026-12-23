@@ -1,0 +1,14 @@
+{
+  "name": "damn-vulnerable-bank-mac",
+  "version": "1.0.0",
+  "description": "Electron Mac client for Damn Vulnerable Bank",
+  "main": "main.js",
+  "author": "Damn Vulnerable Bank",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}
