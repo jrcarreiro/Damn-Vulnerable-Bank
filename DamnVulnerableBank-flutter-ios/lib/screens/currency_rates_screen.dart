@@ -21,22 +21,29 @@ class _CurrencyRatesScreenState extends State<CurrencyRatesScreen> {
     super.initState();
     _controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted);
-    final target = widget.launch ??
+    final target =
+        widget.launch ??
         DeepLinkTarget.currency(
           uri: Uri(scheme: 'dvbflutter', host: 'xe.com'),
           extrasPresent: false,
           missingDataUri: false,
         );
     final url = currencyUrlToLoad(target);
+    _loadCurrencyUrl(url);
+  }
+
+  void _loadCurrencyUrl(String? url) {
     if (url != null) {
       _controller.loadRequest(Uri.parse(url));
+      return;
     }
+    // Android extras-present path with a missing url query calls loadUrl(null).
+    // Perform that null-URL load instead of skipping it.
+    _controller.loadHtmlString('', baseUrl: url);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: WebViewWidget(controller: _controller),
-    );
+    return Scaffold(body: WebViewWidget(controller: _controller));
   }
 }

@@ -65,38 +65,24 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
         }
         await _sendMoney();
       }
+    } on FormatException {
+      rethrow;
     } catch (_) {
       // Auth error and auth failure handlers stay empty.
     }
   }
 
   Future<void> _sendMoney() async {
-    late final int toAccount;
-    late final int amount;
-    final accountText = _account.text;
-    final amountText = _amount.text;
-    // Identity inequality never treats a typed empty string as empty.
-    if (!identical(accountText, '') && !identical(amountText, '')) {
-      toAccount = int.parse(accountText);
-      amount = int.parse(amountText);
-    } else {
-      if (mounted) {
-        showToast(context, 'Invalid Input ');
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => SendMoneyScreen(accountLabel: widget.accountLabel),
-          ),
-        );
-      }
-      return;
-    }
+    // Android compares getText().toString() != "", which never treats empty
+    // input as empty. Empty or non-integer text reaches integer parse and throws.
+    final toAccount = int.parse(_account.text);
+    final amount = int.parse(_amount.text);
 
     try {
-      final raw = await AppScope.api.postEncryptedRaw(
-        '/api/balance/transfer',
-        {'to_account': toAccount, 'amount': amount},
-        auth: true,
-      );
+      final raw = await AppScope.api.postEncryptedRaw('/api/balance/transfer', {
+        'to_account': toAccount,
+        'amount': amount,
+      }, auth: true);
       final decrypted = jsonDecode(raw) as Map<String, dynamic>;
       debugPrint('Send Money $decrypted');
       if (statusCodeOf(decrypted) != 200) {
@@ -109,9 +95,9 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
         return;
       }
       showToast(context, raw);
-      Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const DashboardScreen()),
-      );
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const DashboardScreen()));
     } catch (_) {
       if (mounted) {
         showToast(context, 'Something went wrong');
@@ -141,31 +127,43 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
             padding: const EdgeInsets.fromLTRB(40, 200, 40, 20),
             children: [
               Center(
-                child: Image.asset('assets/images/person.jpg', width: 89, height: 61),
+                child: Image.asset(
+                  'assets/images/person.jpg',
+                  width: 89,
+                  height: 61,
+                ),
               ),
               Text(
                 widget.accountLabel ?? '',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               TextField(
                 controller: _account,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: const InputDecoration(
                   hintText: 'Enter Account Number Again',
                 ),
               ),
               TextField(
                 controller: _amount,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: const InputDecoration(hintText: 'Enter Amount'),
               ),
               const SizedBox(height: 12),
               if (_showSend)
                 Center(
-                  child: BankButton(label: 'Send Money', onPressed: _biometrics),
+                  child: BankButton(
+                    label: 'Send Money',
+                    onPressed: _biometrics,
+                  ),
                 ),
             ],
           ),

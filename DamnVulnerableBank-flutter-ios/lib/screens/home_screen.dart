@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_scope.dart';
@@ -25,7 +26,22 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _bootstrap();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
+    if (isCurrent) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    } else {
+      SystemChrome.setEnabledSystemUIMode(
+        SystemUiMode.manual,
+        overlays: SystemUiOverlay.values,
+      );
+    }
   }
 
   Future<void> _bootstrap() async {
@@ -108,6 +124,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: SystemUiOverlay.values,
+    );
     _apiUrl.dispose();
     super.dispose();
   }
@@ -123,61 +143,59 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       child: Scaffold(
         backgroundColor: bankBlue,
-        body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(30),
-            children: [
-              Image.asset('assets/images/bn.jpg', height: 270, fit: BoxFit.cover),
-              const SizedBox(height: 30),
-              const Text(
-                'Welcome to Vulnerable Bank',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 35, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 35),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  BankButton(
-                    label: 'Login',
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const LoginScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(width: 16),
-                  BankButton(
-                    label: 'Signup',
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const SignupScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 25),
-              TextField(
-                controller: _apiUrl,
-                decoration: const InputDecoration(
-                  hintText: 'API URL  e.g http://127.0.0.1:8000',
+        body: ListView(
+          padding: const EdgeInsets.all(30),
+          children: [
+            Image.asset('assets/images/bn.jpg', height: 270, fit: BoxFit.cover),
+            const SizedBox(height: 30),
+            const Text(
+              'Welcome to Vulnerable Bank',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 35, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 35),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                BankButton(
+                  label: 'Login',
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LoginScreen(),
+                      ),
+                    );
+                  },
                 ),
-              ),
-              const SizedBox(height: 20),
-              Center(
-                child: BankButton(
-                  label: _healthLabel,
-                  foreground: _healthColor,
-                  onPressed: _healthCheck,
+                const SizedBox(width: 16),
+                BankButton(
+                  label: 'Signup',
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SignupScreen(),
+                      ),
+                    );
+                  },
                 ),
+              ],
+            ),
+            const SizedBox(height: 25),
+            TextField(
+              controller: _apiUrl,
+              decoration: const InputDecoration(
+                hintText: 'API URL  e.g http://127.0.0.1:8000',
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 20),
+            Center(
+              child: BankButton(
+                label: _healthLabel,
+                foreground: _healthColor,
+                onPressed: _healthCheck,
+              ),
+            ),
+          ],
         ),
       ),
     );

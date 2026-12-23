@@ -11,7 +11,7 @@
 | iOS SDK | 27.3 |
 | Deployment target | iOS 18.0 |
 
-This client is iOS only. The generated host keeps UIScene and Flutter's default deep-link handler.
+This client is iOS only. The generated host keeps UIScene. `FlutterDeepLinkingEnabled` is false because `app_links` owns `dvbflutter` delivery.
 
 ## Backend
 

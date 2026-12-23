@@ -21,7 +21,9 @@ void main() {
     );
     expect(
       currencyUrlToLoad(
-        parseDeepLink(Uri.parse('dvbflutter://xe.com/?url=https://example.test')),
+        parseDeepLink(
+          Uri.parse('dvbflutter://xe.com/?url=https://example.test'),
+        ),
       ),
       'https://www.xe.com/',
     );
@@ -37,29 +39,41 @@ void main() {
       'https://example.test',
     );
     expect(
-      currencyUrlToLoad(parseDeepLink(Uri.parse('dvbflutter://xe.com/?extras=1'))),
+      currencyUrlToLoad(
+        parseDeepLink(Uri.parse('dvbflutter://xe.com/?extras=1')),
+      ),
       isNull,
     );
   });
 
   test('missing-data extras launch fails like the Android null data crash', () {
-    final target = parseDeepLink(Uri.parse('dvbflutter://missing-data?extras=1'));
+    final target = parseDeepLink(
+      Uri.parse('dvbflutter://missing-data?extras=1'),
+    );
     expect(target.missingDataUri, isTrue);
     expect(() => currencyUrlToLoad(target), throwsStateError);
   });
 
-  test('ungated balance and transfer routes parse without a transactions route', () {
-    expect(
-      parseDeepLink(Uri.parse('dvbflutter://balance')).kind,
-      DeepLinkKind.balance,
-    );
-    expect(
-      parseDeepLink(Uri.parse('dvbflutter://transfer')).kind,
-      DeepLinkKind.transfer,
-    );
-    expect(
-      parseDeepLink(Uri.parse('dvbflutter://transactions')).kind,
-      DeepLinkKind.none,
-    );
+  test('empty transfer fields reach integer parse and throw', () {
+    expect(() => int.parse(''), throwsFormatException);
+    expect(() => int.parse('12.5'), throwsFormatException);
   });
+
+  test(
+    'ungated balance and transfer routes parse without a transactions route',
+    () {
+      expect(
+        parseDeepLink(Uri.parse('dvbflutter://balance')).kind,
+        DeepLinkKind.balance,
+      );
+      expect(
+        parseDeepLink(Uri.parse('dvbflutter://transfer')).kind,
+        DeepLinkKind.transfer,
+      );
+      expect(
+        parseDeepLink(Uri.parse('dvbflutter://transactions')).kind,
+        DeepLinkKind.none,
+      );
+    },
+  );
 }

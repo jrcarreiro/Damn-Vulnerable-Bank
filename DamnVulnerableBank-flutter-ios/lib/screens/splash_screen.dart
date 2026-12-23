@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'home_screen.dart';
@@ -17,6 +18,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _side = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
@@ -56,10 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
             ).animate(_side),
             child: FadeTransition(
               opacity: Tween<double>(begin: 0.1, end: 1).animate(_side),
-              child: Image.asset(
-                'assets/images/poster.png',
-                fit: BoxFit.cover,
-              ),
+              child: Image.asset('assets/images/poster.png', fit: BoxFit.cover),
             ),
           ),
           Align(
