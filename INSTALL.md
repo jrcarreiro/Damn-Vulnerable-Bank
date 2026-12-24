@@ -20,11 +20,27 @@ open DamnVulnerableBankHybrid.xcodeproj
 
 Run `DamnVulnerableBankHybrid` on an iOS Simulator. The iOS host is a WKWebView shell around the shared renderer. It is not Electron.
 
+### Original Electron Mac client
+
+```bash
+cd DamnVulnerableBank-macOS
+npm install
+npm start
+```
+
+### Flutter iOS client
+
+See `DamnVulnerableBank-flutter-ios/README.md`.
+
+### First use
+
 - After launch, enter the backend URL on the home screen, for example `http://127.0.0.1:3000`.
 - Confirm the server with Health Check.
 - Create an account with Signup, or use a seeded account, then log in.
 - Use the dashboard for banking operations.
 - Log in as admin to approve beneficiaries.
+
+The database is pre-populated with a few users for quick exploration.
 
 | Username | Password | Account Number | Beneficiaries | Admin privileges |
 |---|---|---|---|---|
@@ -38,3 +54,8 @@ Run `DamnVulnerableBankHybrid` on an iOS Simulator. The iOS host is a WKWebView 
 
 - Hybrid Mac Electron host: `dvbamac://`
 - Hybrid iOS host: `dvbhybrid://`
+- Original Mac client: `dvbamac://`
+  - `dvbamac://balance` opens the balance screen
+  - `dvbamac://transfer` opens the transfer screen
+  - `dvbamac://currency?url=` opens Currency Rates, optionally with a `url` query value
+- Flutter iOS client: `dvbflutter://`. See `DamnVulnerableBank-flutter-ios/docs/deeplinks.md`.

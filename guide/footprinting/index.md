@@ -10,4 +10,5 @@ Useful places to start:
 * Login and signup
 * Dashboard tiles
 * Currency Rates WebView
-* Custom URL schemes `dvbamac://` and `dvbhybrid://`
+* Custom URL schemes `dvbamac://` and `dvbhybrid://` on the hybrid hosts
+* Custom URL scheme `dvbamac://` on the original Mac client
