@@ -1,12 +1,17 @@
 <h1 align="center">Damn Vulnerable Bank</h1>
 
 <p align="center">
-  <b>Mac Electron edition</b>
+  <b>Hybrid Mac and iOS edition</b>
 </p>
 
 ## About application
 
-Damn Vulnerable Bank is an intentionally vulnerable banking application. This branch contains the Electron Mac client, the original Android client, and the shared REST backend.
+Damn Vulnerable Bank is an intentionally vulnerable banking application. This repository contains a hybrid client that reuses one HTML/JS banking UI, the Electron Mac client, the Flutter iOS client, the original Android client, and the shared REST backend.
+
+- Mac runs the shared UI in Electron.
+- iOS runs the same UI in a WKWebView hybrid shell.
+
+The iOS hybrid host is not an Electron binary. Electron cannot target iOS. The Swift iOS app remains a separate client on its own branch.
 
 The Mac app is a functional copy of the Android client: same screens, same API contract, and the same classes of client-side weaknesses, mapped to Electron.
 
@@ -48,10 +53,12 @@ The Mac app is a functional copy of the Android client: same screens, same API c
 
 ## Project layout
 
-- `DamnVulnerableBank-macOS/` — Electron Mac app
+- `DamnVulnerableBank-hybrid/` — shared renderer, Electron Mac host, iOS WKWebView host
+- `DamnVulnerableBank-macOS/` — original Electron Mac client
+- `DamnVulnerableBank-flutter-ios/` — Flutter iOS app
 - `DamnVulnerableBank/` — original Android app
 - `BackendServer/` — Node.js + MySQL API
-- `guide/` — MkDocs guide for the Mac client
+- `guide/` — MkDocs guide
 
 ## Core Team
 
