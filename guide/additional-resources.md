@@ -1,4 +1,4 @@
 # Additional Resources
 
-* [OWASP Mobile Security Testing Guide](https://owasp.org/www-project-mobile-security-testing-guide/)
-
+* [OWASP Mobile Application Security](https://mas.owasp.org/)
+* [Apple Platform Security](https://support.apple.com/guide/security/welcome/web)

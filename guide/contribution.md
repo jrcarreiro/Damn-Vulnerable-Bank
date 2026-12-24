@@ -2,6 +2,7 @@
 
 You can contribute to:
 
+* The Swift iOS application in `DamnVulnerableBank-iOS/`
 * The hybrid client in `DamnVulnerableBank-hybrid/`
 * The Mac application in `DamnVulnerableBank-macOS/`
 * The Flutter iOS application in `DamnVulnerableBank-flutter-ios/`

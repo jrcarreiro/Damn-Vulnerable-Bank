@@ -1,6 +1,6 @@
 site_name: Damn Vulnerable Bank
 site_description: >-
-  Damn Vulnerable Bank hybrid client: Electron on Mac and a WKWebView shell on iOS. This guide covers setup and the application surface used to assess client security skills.
+  Damn Vulnerable Bank is an intentionally vulnerable banking application. This guide covers setup and the application surface used to assess Swift iOS, hybrid, and Mac client security skills.
 site_author: Rewanth Tammana
 docs_dir: guide
 edit_uri: edit/main/guide
@@ -25,6 +25,24 @@ theme:
     - toc.integrate
     - toc.follow
   language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: yellow
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
 
 plugins:
   - search
