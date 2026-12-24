@@ -2,7 +2,9 @@
 
 You can contribute to:
 
-* The iOS application in `DamnVulnerableBank-iOS/`
+* The Swift iOS application in `DamnVulnerableBank-iOS/`
+* The Mac application in `DamnVulnerableBank-macOS/`
+* The Flutter iOS application in `DamnVulnerableBank-flutter-ios/`
 * The Android application in `DamnVulnerableBank/`
 * The API in `BackendServer/`
 * This guide

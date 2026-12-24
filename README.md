@@ -1,14 +1,14 @@
 <h1 align="center">Damn Vulnerable Bank</h1>
 
 <p align="center">
-  <b>iOS edition</b>
+  <b>Android, iOS, Mac, and Flutter clients</b>
 </p>
 
 ## About application
 
-Damn Vulnerable Bank is an intentionally vulnerable banking application. This repository contains the iOS client, the original Android client, and the shared REST backend.
+Damn Vulnerable Bank is an intentionally vulnerable banking application. This repository contains the Swift iOS client, the Electron Mac client, the Flutter iOS client, the original Android client, and the shared REST backend.
 
-The iOS app is a functional copy of the Android client: same screens, same API contract, and the same classes of client-side weaknesses, mapped to iOS equivalents.
+Each client is a functional copy of the Android client: same screens, same API contract, and the same classes of client-side weaknesses, mapped to that platform.
 
 ## Features
 
@@ -33,15 +33,15 @@ To keep things crisp and interesting, this section is hidden. Toggle it only aft
 <details>
   <summary>Spoiler Alert</summary>
 
-- [x] Jailbreak and simulator detection
+- [x] Jailbreak, simulator, privilege, and virtual-machine detection
 - [x] Anti-debugging checks and Frida port detection
 - [ ] TLS pinning
 - [x] Hardcoded sensitive information
-- [x] Unified logging leakage
+- [x] Unified logging and console logging leakage
 - [x] Insecure local storage of the session token
 - [x] URL-scheme entry points that open sensitive screens
 - [x] Weak request/response obfuscation
-- [x] WKWebView with JavaScript enabled
+- [x] WebView with JavaScript enabled
 - [x] Deep links that load an attacker-controlled URL
 - [x] Cleartext HTTP allowed
 - [x] Client-side only biometric gate
@@ -51,9 +51,11 @@ To keep things crisp and interesting, this section is hidden. Toggle it only aft
 ## Project layout
 
 - `DamnVulnerableBank-iOS/` — iOS app (Swift 6, Xcode 27)
+- `DamnVulnerableBank-macOS/` — Electron Mac app
+- `DamnVulnerableBank-flutter-ios/` — Flutter iOS app
 - `DamnVulnerableBank/` — original Android app
-- `BackendServer/` — Node.js + MySQL API used by both clients
-- `guide/` — MkDocs guide for the iOS client
+- `BackendServer/` — Node.js + MySQL API used by the clients
+- `guide/` — MkDocs guide for the iOS and Mac clients
 
 ## Core Team
 

@@ -1,6 +1,6 @@
 site_name: Damn Vulnerable Bank
 site_description: >-
-  Damn Vulnerable Bank is an intentionally vulnerable iOS banking application. This guide covers setup and the application surface used to assess iOS application security skills.
+  Damn Vulnerable Bank is an intentionally vulnerable banking application. This guide covers setup and the application surface used to assess iOS and Mac client security skills.
 site_author: Rewanth Tammana
 docs_dir: guide
 edit_uri: edit/main/guide

@@ -17,4 +17,4 @@ The server replies with the same envelope. The client unwraps `enc_data`, then r
 
 Health Check is a plain GET to `/api/health/check`. The home screen treats HTTP success as "Api is Up".
 
-The client also unwraps a hardcoded `enc_data` sample during Health Check and writes the result to the log.
+The client also unwraps a hardcoded `enc_data` sample during Health Check and writes the result to the log or console.

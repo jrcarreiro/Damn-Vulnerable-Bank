@@ -10,6 +10,7 @@ Useful places to start:
 * Login and signup
 * Dashboard tiles
 * Currency Rates WebView
-* Custom URL scheme `dvbaios://`
+* Custom URL scheme `dvbaios://` on the Swift iOS client
+* Custom URL scheme `dvbamac://` on the Mac client
 
 See the following pages for the response envelope and the crypto design.

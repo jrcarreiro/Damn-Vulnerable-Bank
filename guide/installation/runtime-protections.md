@@ -1,6 +1,8 @@
 ## Runtime protections
 
-The iOS client includes the same family of runtime checks as the Android client.
+The Swift iOS client and the Mac client include the same family of runtime checks as the Android client. Flutter iOS runtime checks are documented in `DamnVulnerableBank-flutter-ios/docs/runtime-checks.md`.
+
+### Swift iOS client
 
 | Check | Behavior |
 |---|---|
@@ -10,6 +12,16 @@ The iOS client includes the same family of runtime checks as the Android client.
 | Jailbreak indicators | Alert and exit |
 | Local TCP probe of port 27042 | Alert and exit if the port accepts a connection |
 
-These checks are client-side. They are part of the training surface, not a guarantee of device integrity.
-
 Dashboard launch repeats the jailbreak check.
+
+### Mac client
+
+| Check | Behavior |
+|---|---|
+| Debugger flags | Alert only |
+| Unpackaged debug run | Alert only |
+| Virtual machine indicators | Alert only |
+| Privilege indicators | Alert and exit |
+| Local TCP probe of port 27042 | Alert and exit if the port accepts a connection |
+
+These checks are client-side. They are part of the training surface, not a guarantee of device integrity.

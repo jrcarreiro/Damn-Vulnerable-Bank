@@ -1,6 +1,6 @@
 # Backend API server for Damn Vulnerable Bank
 
-This application starts an API server that serves incoming requests from the Android and iOS clients.
+This application starts an API server that serves incoming requests from the Android, Swift iOS, Mac, and Flutter iOS clients.
 
 ## Installation
 
@@ -25,4 +25,4 @@ Docker publishes the API on port 3000.
     - `npm start`
 - Make a request to `/api/health/check`
 
-The iOS simulator can usually reach a Mac backend at `http://127.0.0.1:3000`.
+The iOS simulator and the Mac app can usually reach a local backend at `http://127.0.0.1:3000`.
