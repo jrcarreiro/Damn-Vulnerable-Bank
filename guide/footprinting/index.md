@@ -11,6 +11,7 @@ Useful places to start:
 * Dashboard tiles
 * Currency Rates WebView
 * Custom URL scheme `dvbaios://` on the Swift iOS client
+* Custom URL schemes `dvbamac://` and `dvbhybrid://` on the hybrid hosts
 * Custom URL scheme `dvbamac://` on the Mac client
 
 See the following pages for the response envelope and the crypto design.

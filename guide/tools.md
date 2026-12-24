@@ -10,6 +10,13 @@ To inspect the Swift iOS client you typically need:
 
 The Android toolchain (`adb`, `apktool`, Genymotion) is not used for the Swift iOS client.
 
+To inspect the hybrid hosts you typically need:
+
+* A Mac with Xcode 27 or newer for the iOS hybrid host
+* Node.js and npm for the Electron Mac host
+* The repository backend (`BackendServer`)
+* Safari Web Inspector or Electron DevTools
+
 To inspect the Mac client you typically need:
 
 * A Mac

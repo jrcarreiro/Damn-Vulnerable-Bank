@@ -1,0 +1,14 @@
+{
+  "name": "damn-vulnerable-bank-hybrid-mac",
+  "version": "1.0.0",
+  "description": "Electron Mac host for the Damn Vulnerable Bank hybrid client",
+  "main": "main.js",
+  "author": "Damn Vulnerable Bank",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

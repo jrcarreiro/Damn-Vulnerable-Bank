@@ -8,6 +8,24 @@
 - Select an iPhone simulator running iOS 18 or newer, or a connected device.
 - Build and run the `DamnVulnerableBank` scheme.
 
+### Hybrid Mac host
+
+```bash
+cd DamnVulnerableBank-hybrid/electron
+npm install
+npm start
+```
+
+### Hybrid iOS host
+
+```bash
+cd DamnVulnerableBank-hybrid/ios
+xcodegen generate
+open DamnVulnerableBankHybrid.xcodeproj
+```
+
+Run `DamnVulnerableBankHybrid` on an iOS Simulator. The iOS host is a WKWebView shell around the shared renderer. It is not Electron.
+
 ### Electron Mac client
 
 ```bash
@@ -48,7 +66,7 @@ xcodebuild -scheme DamnVulnerableBank -destination 'platform=iOS Simulator,name=
 
 Use Xcode 27.2 and the Swift 6.4 toolchain that ships with it.
 
-## URL scheme
+## URL schemes
 
 The Swift iOS client registers `dvbaios://`.
 
@@ -56,10 +74,12 @@ The Swift iOS client registers `dvbaios://`.
 - `dvbaios://transfer` opens the transfer screen
 - `dvbaios://currency?url=` opens Currency Rates, optionally with a `url` query value
 
-The Mac client registers `dvbamac://`.
+The Mac client and the hybrid Mac host register `dvbamac://`.
 
 - `dvbamac://balance` opens the balance screen
 - `dvbamac://transfer` opens the transfer screen
 - `dvbamac://currency?url=` opens Currency Rates, optionally with a `url` query value
+
+The hybrid iOS host registers `dvbhybrid://`.
 
 The Flutter iOS client registers `dvbflutter://`. See `DamnVulnerableBank-flutter-ios/docs/deeplinks.md`.

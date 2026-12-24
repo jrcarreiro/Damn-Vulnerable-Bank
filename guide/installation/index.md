@@ -7,6 +7,14 @@
 3. Choose an iOS Simulator destination.
 4. Run the `DamnVulnerableBank` scheme.
 
+### Get the hybrid hosts running
+
+1. Start the backend from `BackendServer`.
+2. For the hybrid Mac host, run the Electron app from `DamnVulnerableBank-hybrid/electron`.
+3. For the hybrid iOS host, open `DamnVulnerableBank-hybrid/ios/DamnVulnerableBankHybrid.xcodeproj` and run it on a simulator.
+
+The iOS hybrid host is a WKWebView shell. It is not an Electron app.
+
 ### Get the Mac application running
 
 1. Start the backend from `BackendServer`.

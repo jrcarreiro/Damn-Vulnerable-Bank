@@ -1,6 +1,6 @@
 ## About Damn Vulnerable Bank
 
-Damn Vulnerable Bank is an intentionally vulnerable banking application. The Swift iOS client and the Electron Mac client keep the same banking flows as the Android edition and are practice targets for mobile and desktop client security. The Flutter iOS client is documented in `DamnVulnerableBank-flutter-ios/docs/`.
+Damn Vulnerable Bank is an intentionally vulnerable banking application. The Swift iOS client, the hybrid Mac and iOS hosts, and the Electron Mac client keep the same banking flows as the Android edition and are practice targets for mobile and desktop client security. The hybrid iOS host is a WKWebView shell, not Electron. The Flutter iOS client is documented in `DamnVulnerableBank-flutter-ios/docs/`.
 
 Explore the app first. The later pages of this guide describe setup, architecture, and the weakness catalog.
 

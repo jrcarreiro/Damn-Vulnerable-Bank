@@ -1,6 +1,6 @@
 ## Runtime protections
 
-The Swift iOS client and the Mac client include the same family of runtime checks as the Android client. Flutter iOS runtime checks are documented in `DamnVulnerableBank-flutter-ios/docs/runtime-checks.md`.
+The Swift iOS client, the hybrid hosts, and the Mac client include the same family of runtime checks as the Android client. Flutter iOS runtime checks are documented in `DamnVulnerableBank-flutter-ios/docs/runtime-checks.md`.
 
 ### Swift iOS client
 
@@ -13,6 +13,15 @@ The Swift iOS client and the Mac client include the same family of runtime check
 | Local TCP probe of port 27042 | Alert and exit if the port accepts a connection |
 
 Dashboard launch repeats the jailbreak check.
+
+### Hybrid hosts
+
+| Check | Behavior |
+|---|---|
+| Debugger / debug build | Alert only |
+| Simulator or VM | Alert only |
+| Privilege indicators | Alert and exit |
+| Local TCP probe of port 27042 | Alert and exit if the port accepts a connection |
 
 ### Mac client
 

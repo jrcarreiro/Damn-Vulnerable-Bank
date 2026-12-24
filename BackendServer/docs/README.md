@@ -1,6 +1,6 @@
 # Backend API server for Damn Vulnerable Bank
 
-This application starts an API server that serves incoming requests from the Android, Swift iOS, Mac, and Flutter iOS clients.
+This application starts an API server that serves incoming requests from the Android, Swift iOS, hybrid, Mac, and Flutter iOS clients.
 
 ## Installation
 
